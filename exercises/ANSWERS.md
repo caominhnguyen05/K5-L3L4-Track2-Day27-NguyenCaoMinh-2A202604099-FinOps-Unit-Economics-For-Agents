@@ -49,10 +49,10 @@ Mã sinh viên:
 
 ## Bài 6 · Log sampling
 
-1. 
-2. 
-3. 
-4. 
+1. Từ 50.000 log còn 8.538 log, giảm khoảng 5,86 lần và giữ đủ 98/98 log ERROR. Tập giả lập có 567/5.000 trace thuộc nhóm bắt buộc giữ, đã chiếm 5.670 log. Riêng phần này đã đặt trần giảm khoảng 8,82 lần, trước khi cộng log lấy mẫu của các trace bình thường. Với 1 triệu log/ngày và 4 KB/log, chi phí theo giả định của bài giảm từ $2.10 xuống khoảng $0.36/ngày.
+2. Một bucket theo trace ID cho quyết định nhất quán giữa các log cùng mức và qua các lần chạy lại policy. Chẳng hạn, bucket dưới 1% giữ cả INFO và DEBUG của trace bình thường. Lấy mẫu độc lập từng log dễ làm rơi mất bước giữa chừng và khó lần lại luồng xử lý.
+3. Head sampling chọn khi request vừa bắt đầu, lúc chưa biết tổng latency, chi phí cuối cùng hoặc lỗi xuất hiện ở bước sau. Nếu trace bị bỏ ở đầu, phần log của một trace về sau vượt 10 giây hoặc $1 đã mất. Tail sampling quyết định sau khi có các số liệu của cả trace.
+4. Tôi sẽ tăng tỷ lệ giữ trọn trace bình thường trong một cửa sổ ngắn, giới hạn theo feature cần debug và đặt ngân sách theo số event hoặc dung lượng. Có thể giảm tỷ lệ lấy mẫu ở các nhóm bình thường khác để giữ tổng ngân sách, đồng thời vẫn giữ trọn các trace lỗi, chậm hoặc đắt.
 
 ## Bài 7 · Cut-validation gate
 
