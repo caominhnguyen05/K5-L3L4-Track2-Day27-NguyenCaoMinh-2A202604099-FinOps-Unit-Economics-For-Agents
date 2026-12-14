@@ -22,9 +22,9 @@ Mã sinh viên:
 
 ## Bài 2 · Visibility & attribution
 
-1. 
-2. 
-3. 
+1. Trong log prod mẫu, `acme` đứng đầu các tenant đã xác định với $0.1320 (40,8%). Nhóm tenant `(untagged)` còn $0.0270 (8,3%). Nếu toàn bộ khoản đó thuộc về `lawfirm`, chi phí của `lawfirm` sẽ lên $0.1430 và vượt `acme`. Vì vậy, thứ hạng hiện tại dựa trên phần chi phí đã xác định được tenant.
+2. Gateway tự điền `user_id` từ danh tính đã xác thực của người dùng hoặc tài khoản dịch vụ, `feature` từ cấu hình route và `model` từ quyết định routing thực tế. Kiểm tra đủ cả ba trước khi gọi provider, đồng thời kiểm tra cấu hình route lúc triển khai để phát hiện thiếu metadata sớm. Cách này cho phép request hợp lệ đi qua dù client không tự gửi tag, và đưa `untagged_share` của lưu lượng mới qua gateway về 0.
+3. Bắt đầu bằng showback để các tenant đối soát chi phí và sửa phần còn thiếu thông tin phân bổ trước khi tính tiền. Rủi ro là tenant có ít động lực giảm sử dụng nếu báo cáo chưa tác động đến ngân sách của họ.
 
 ## Bài 3 · Routing & cascade theo Pareto
 
