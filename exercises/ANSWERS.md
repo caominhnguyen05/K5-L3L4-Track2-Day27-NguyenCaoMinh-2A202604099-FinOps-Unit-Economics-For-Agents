@@ -56,7 +56,16 @@ Mã sinh viên:
 
 ## Bài 7 · Cut-validation gate
 
-1. 
-2. 
-3. 
-4. 
+Baseline Sonnet có eval 0,920 và chi phí $0.00819/ticket giải quyết được. Kết quả chạy CLI với cả bốn ứng viên nằm trong bảng sau.
+
+| Ứng viên | Eval | p95 latency (ms) | p95 TTFT (ms) | USD/ticket giải quyết được | Exit | Kết quả |
+|---|---:|---:|---:|---:|---:|---|
+| Cascade, ngưỡng 0,6 | 0,905 | 3.900 | 700 | $0.00199 | 0 | PASS |
+| 100% Haiku | 0,818 | 1.900 | 300 | $0.00049 | 1 | FAIL · `eval_below_min`, `eval_regression` |
+| Scale-to-zero ban đêm | 0,920 | 9.400 | 8.900 | $0.00680 | 1 | FAIL · `latency_p95`, `ttft_p95` |
+| Order ID đứng đầu prefix | 0,920 | 3.350 | 560 | $0.00910 | 1 | FAIL · `no_savings` |
+
+1. Haiku rẻ nhất ở mức $0.00049/ticket giải quyết được. Nó bị loại vì eval 0,818 thấp hơn sàn 0,90 và giảm 0,102 so với baseline, vượt mức giảm cho phép 0,02.
+2. Vẫn scale-to-zero ban đêm và chuyển request sang endpoint dự phòng đã warm trong lúc replica tự host đang khởi động. Khi replica sẵn sàng, đưa traffic trở lại. Cách này giữ được lợi ích khi không có traffic và tránh để request đầu tiên chờ cold start. Cần đo lại p95 TTFT so với SLO 800 ms, p95 latency và chi phí dự phòng để kiểm tra khoản tiết kiệm thực tế.
+3. Một phương án cắt chi phí cần giảm chi phí trên mỗi ticket giải quyết được. Đặt order ID ở đầu làm nhiều prefix trở thành duy nhất, dẫn tới cache miss và phí ghi cache. Ứng viên này tăng chi phí từ $0.00819 lên $0.00910 dù các chỉ số chất lượng và tốc độ đều đạt. Chi phí bằng baseline cũng không đạt mục tiêu cắt giảm.
+4. Gắn gate vào CI sau khi tạo bộ số liệu eval, latency và cost, trước khi triển khai thay đổi router hoặc cấu hình model. Exit 1 chặn bước triển khai. Tôi sẽ chỉ cho phép override khi người chịu trách nhiệm dịch vụ và người phụ trách SLO cùng phê duyệt, ghi lý do, giới hạn thời gian và chuẩn bị rollback.
