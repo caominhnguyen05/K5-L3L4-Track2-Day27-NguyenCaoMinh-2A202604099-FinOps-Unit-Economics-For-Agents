@@ -28,10 +28,10 @@ Mã sinh viên:
 
 ## Bài 3 · Routing & cascade theo Pareto
 
-1. 
-2. 
-3. 
-4. 
+1. Với gate 90% và chi phí chuyển cho người bằng $0, ngưỡng `0.6` đạt tỷ lệ giải quyết 90,5%. Chi phí là $0.001994/ticket giải quyết được, so với $0.008186 khi gọi thẳng Sonnet, tiết kiệm khoảng 75,6%.
+2. Với `human_cost_usd=1.5`, ngưỡng tối ưu trong các cấu hình cascade tăng từ `0.6` lên `1.0`. Số ticket cần người xử lý giảm từ 95 xuống 17, nên phần phí chuyển cho người tiết kiệm được lớn hơn phí Sonnet gọi thêm. Ở ngưỡng mới, cascade tốn $0.03454/ticket giải quyết được, còn gọi thẳng Sonnet tốn $0.03413 với cùng tỷ lệ giải quyết 98,3%.
+3. Trong dãy ngưỡng mặc định từ `0.0` đến `1.0` với phí chuyển cho người bằng $0, cascade đắt hơn gọi thẳng Sonnet tại `1.0`. Mọi ticket đều chạy Haiku rồi Sonnet, nên tổng phí là $8.4493 thay vì $8.0470 dù cả hai cấu hình giải quyết cùng 983 ticket.
+4. Trước khi đưa vào production, tôi sẽ dùng ticket thật đã gán nhãn và tách tập giữ lại để kiểm tra độ tin cậy của confidence. Tôi sẽ đo tỷ lệ giải quyết, chi phí/ticket giải quyết được và p95 latency theo từng nhóm ticket, đồng thời đối chiếu tỷ lệ và chi phí chuyển cho người với dữ liệu vận hành. Sau đó có thể thử trên một phần nhỏ lưu lượng để xem kết quả có giữ được trên traffic thực tế hay không.
 
 ## Bài 4 · Prompt caching
 
