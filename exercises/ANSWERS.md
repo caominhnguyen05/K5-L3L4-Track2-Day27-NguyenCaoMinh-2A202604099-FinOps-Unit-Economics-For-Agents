@@ -35,9 +35,9 @@ Mã sinh viên:
 
 ## Bài 4 · Prompt caching
 
-1. 
-2. 
-3. 
+1. Với Sonnet, hit rate hòa vốn là 20,8% ở TTL 5 phút và 51,3% ở TTL 1 giờ. TTL 1 giờ đáng dùng khi phần hit tăng thêm nhờ giữ cache lâu hơn đủ bù phí ghi cao hơn. Cần so chi phí kỳ vọng của hai TTL bằng hit rate đo được cho từng TTL. Ví dụ, nếu TTL 5 phút có hit rate 80%, TTL 1 giờ phải vượt khoảng 87,7% mới rẻ hơn.
+2. Khi order ID đứng đầu prefix, mỗi ID mới tạo khóa mới cho toàn bộ phần cacheable. Dù các segment chính sách và tool phía sau giống nhau, lần đầu gặp ID đó vẫn miss và ghi cache với write premium. Demo có 2 hit và 8 miss do có hai lượt lặp ID. Với phần ổn định đứng đầu và ID sau breakpoint, demo có 9 hit và 1 miss.
+3. Với hit rate 80%, output tốn $0.005 trên tổng $0.01004/request, tức khoảng 49,8%. Có thể giảm output bằng cách giới hạn độ dài và yêu cầu định dạng súc tích, rồi dùng eval để kiểm tra câu trả lời vẫn đủ thông tin. Ở 100.000 request/ngày trong 30 ngày, demo ước tính chi phí giảm từ $64.200 xuống $30.120/tháng.
 4. (tuỳ chọn)
 
 ## Bài 5 · Semantic-cache trap
