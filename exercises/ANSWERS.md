@@ -42,10 +42,10 @@ Mã sinh viên:
 
 ## Bài 5 · Semantic-cache trap
 
-1. 
-2. 
-3. 
-4. (tuỳ chọn)
+1. Ở ngưỡng 0,85, có 8 hit trên 16 cặp, gồm 7 false hit. False-hit rate là 7/8 = 87,5%. Khách có thể nhận trạng thái giao hàng hoặc hoàn tiền của một đơn khác. Khi bật entity guard ở cùng ngưỡng, còn 1 hit đúng và 0 false hit trên tập mẫu.
+2. Ở ngưỡng 0,95, cả 16 cặp đều miss. False-hit rate được quy ước là 0% vì mẫu số bằng 0, và cache cũng bỏ lỡ mọi cơ hội tái sử dụng câu trả lời. Trong tập này, cặp khác đáp án có điểm cao nhất (khoảng 0,930) còn cao hơn cặp cùng đáp án có điểm tốt nhất (khoảng 0,924).
+3. Guard có thể bỏ sót phủ định, ngày tháng viết bằng chữ hoặc vai trò của từng thực thể. Ví dụ, “chuyển tiền từ TK1 sang TK2” và “chuyển tiền từ TK2 sang TK1” có cùng tập mã dù hướng giao dịch khác nhau.
+4. Nếu paraphrase tăng điểm còn near-miss giữ nguyên, một ngưỡng có thể giữ được nhiều hit đúng hơn, hoặc có thể nâng ngưỡng để lọc bớt hit sai. Nếu near-miss cũng tăng điểm, chỉ biết điểm của paraphrase tăng thì chưa đủ để kết luận. Cần đo cả hai nhóm và so tỷ lệ hit đúng, hit sai ở từng ngưỡng. Phần đo với Gemini là tùy chọn và chưa chạy.
 
 ## Bài 6 · Log sampling
 
